@@ -79,10 +79,53 @@ function DetailsType({isLogged, deck, setDeck}) {
 		}
 	}, [UserId]);
 
-	const getTypeBackgroundStyle = (types) => {
+	// Fonction pour calculer le pourcentage (max 255 pour les stats Pokémon)
+	const getStatPercentage = (value) => {
+		return Math.min((value / 255) * 100, 100);
+	};
+
+	// Couleurs fixes pour chaque type de stat
+	const getStatColor = (label) => {
+		const statColors = {
+			PV: '#F44336', // Rouge
+			Attaque: '#4CAF50', // Vert
+			'Attaque Spé': '#2196F3', // Bleu
+			Défense: '#FF9800', // Orange
+			'Défense Spé': '#9C27B0', // Violet
+			Vitesse: '#FFEB3B', // Jaune vif
+		};
+		return statColors[label] || '#757575'; // Gris par défaut
+	};
+
+	// Composant de barre de stat
+	const StatBar = ({label, value}) => {
+		const percentage = getStatPercentage(value);
+		const color = getStatColor(label);
+
+		return (
+			<div className='stat-bar-container'>
+				<div className='stat-bar-label'>
+					<span className='stat-label-text'>{label}</span>
+					<span className='stat-value-text'>{value}</span>
+				</div>
+				<div className='stat-bar-wrapper'>
+					<div
+						className='stat-bar-fill'
+						style={{
+							width: `${percentage}%`,
+							backgroundColor: color,
+						}}></div>
+				</div>
+			</div>
+		);
+	};
+
+	const getTypeGradientStyle = (types) => {
 		const typesColors = types.map((type) => pokemonTypeColors[type]);
 		const gradientColors = typesColors.length > 1 ? typesColors : [typesColors[0], `${typesColors[0]}88`];
-		return `linear-gradient(to right, ${gradientColors.join(', ')})`;
+		return {
+			background: `linear-gradient(135deg, ${gradientColors.join(', ')})`,
+		};
 	};
 
 	useEffect(() => {
@@ -94,8 +137,8 @@ function DetailsType({isLogged, deck, setDeck}) {
 				state.data.forEach((pokemon) => {
 					const matchedPokemon = typesData.find((p) => p.id === pokemon.id);
 					if (matchedPokemon) {
-						const backgroundStyle = getTypeBackgroundStyle(matchedPokemon.types);
-						updatedBackgroundStyles[pokemon.id] = {backgroundImage: backgroundStyle};
+						const gradientStyle = getTypeGradientStyle(matchedPokemon.types);
+						updatedBackgroundStyles[pokemon.id] = gradientStyle;
 					}
 				});
 				setBackgroundStyles(updatedBackgroundStyles);
@@ -109,20 +152,20 @@ function DetailsType({isLogged, deck, setDeck}) {
 	return (
 		<div className='detail-type'>
 			{state.data.map((data) => (
-				<div className='detail-type-container' key={data.id} style={backgroundStyles[data.id]}>
+				<div className='detail-type-container' key={data.id}>
 					<h2 className='detail-type-name'>{data.nom}</h2>
-					<div className='detail-type-image-container'>
+					<div className='detail-type-image-container' style={backgroundStyles[data.id]}>
 						<img src={data.url} className='detail-type-img' alt='pokemon' />
 					</div>
-					<Box>
-						<h3 className='detail-type-comp'>Pv : {data.pv}</h3>
-						<h3 className='detail-type-comp'>Attaque : {data.attaque}</h3>
-						<h3 className='detail-type-comp'>Attaque spéciale : {data.attaque_spe}</h3>
-						<h3 className='detail-type-comp'>Défense : {data.defense}</h3>
-						<h3 className='detail-type-comp'>Défense spéciale : {data.defense_spe}</h3>
-						<h3 className='detail-type-comp'>Vitesse : {data.vitesse}</h3>
-					</Box>
-					<Box sx={{pt: '.3em'}}>
+					<div className='detail-type-stats-container'>
+						<StatBar label='PV' value={data.pv} />
+						<StatBar label='Attaque' value={data.attaque} />
+						<StatBar label='Attaque Spé' value={data.attaque_spe} />
+						<StatBar label='Défense' value={data.defense} />
+						<StatBar label='Défense Spé' value={data.defense_spe} />
+						<StatBar label='Vitesse' value={data.vitesse} />
+					</div>
+					<Box sx={{pt: '.3em', display: 'flex', justifyContent: 'center'}}>
 						{isLogged &&
 							(deck && deck.some((pokemon) => pokemon.id === data.id) ? (
 								<Button

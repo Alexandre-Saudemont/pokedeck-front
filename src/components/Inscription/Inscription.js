@@ -1,7 +1,12 @@
 import {useState, useEffect} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {RegisterRequest} from '../../requests';
-import {InputLabel, Input, Box, Button} from '@mui/material';
+import {TextField, Button, Typography} from '@mui/material';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
+import PersonIcon from '@mui/icons-material/Person';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import EmailIcon from '@mui/icons-material/Email';
+import LockIcon from '@mui/icons-material/Lock';
 import Swal from 'sweetalert2';
 import './Inscription.css';
 
@@ -65,75 +70,115 @@ function Inscription({setIsActive}) {
 
 	return (
 		<div className='inscription-container'>
-			<Box sx={styleBox} className='inscription-box'>
-				<form action='submit' onSubmit={handleSubmit}>
-					<h2 className='inscription-title'>Formulaire d'inscription</h2>
-					<InputLabel htmlFor='lastname' className='inscription-input-label'>
-						Nom
-					</InputLabel>
-					<Input
-						className='inscription-input'
-						id='lastname'
-						type='text'
-						name='lastname'
-						value={lastname}
-						placeholder='Dubois'
-						onChange={(e) => setLastname(e.target.value)}
-					/>
-					<InputLabel htmlFor='firstname' className='inscription-input-label'>
-						Prénom
-					</InputLabel>
-					<Input
-						className='inscription-input'
-						id='firstname'
-						type='text'
-						name='firstname'
-						value={firstname}
-						placeholder='Jean-Eude'
-						onChange={(e) => setFirstname(e.target.value)}
-					/>
-					<InputLabel htmlFor='username' className='inscription-input-label'>
-						Pseudo
-					</InputLabel>
-					<Input
-						className='inscription-input'
-						id='username'
-						type='text'
-						name='username'
-						value={username}
-						placeholder='SachaLeDresseur'
-						onChange={(e) => setUsername(e.target.value)}
-					/>
-					<InputLabel htmlFor='email' className='inscription-input-label'>
-						Adresse Email
-					</InputLabel>
-					<Input
-						className='inscription-input'
-						id='email'
-						type='email'
-						name='email'
-						value={email}
-						placeholder='Pikachu@gmail.com'
-						onChange={(e) => setEmail(e.target.value)}
-					/>
-					<InputLabel htmlFor='password' className='inscription-input-label'>
-						Mot de passe
-					</InputLabel>
-					<Input
-						className='inscription-input'
-						id='password'
-						type='password'
-						name='password'
-						value={password}
-						aria-describedby='password-text'
-						placeholder='*********'
-						onChange={(e) => setPassword(e.target.value)}
-					/>
-					<Button id='inscription-submit' type='submit'>
-						Envoyer
+			<div className='inscription-box'>
+				<div className='inscription-header'>
+					<div className='inscription-header-icon'>
+						<PersonAddIcon />
+					</div>
+					<Typography variant='h4' className='inscription-title'>
+						Formulaire d'inscription
+					</Typography>
+					<Typography variant='body2' className='inscription-subtitle'>
+						Créez votre compte Pokedeck
+					</Typography>
+				</div>
+				<form className='inscription-form' action='submit' onSubmit={handleSubmit}>
+					<div className='inscription-form-field'>
+						<div className='inscription-input-icon'>
+							<PersonIcon />
+						</div>
+						<TextField
+							className='inscription-input-field'
+							id='lastname'
+							type='text'
+							name='lastname'
+							label='Nom'
+							value={lastname}
+							placeholder='Dubois'
+							onChange={(e) => setLastname(e.target.value)}
+							required
+							fullWidth
+							variant='outlined'
+						/>
+					</div>
+					<div className='inscription-form-field'>
+						<div className='inscription-input-icon'>
+							<PersonIcon />
+						</div>
+						<TextField
+							className='inscription-input-field'
+							id='firstname'
+							type='text'
+							name='firstname'
+							label='Prénom'
+							value={firstname}
+							placeholder='Jean-Eude'
+							onChange={(e) => setFirstname(e.target.value)}
+							required
+							fullWidth
+							variant='outlined'
+						/>
+					</div>
+					<div className='inscription-form-field'>
+						<div className='inscription-input-icon'>
+							<AccountCircleIcon />
+						</div>
+						<TextField
+							className='inscription-input-field'
+							id='username'
+							type='text'
+							name='username'
+							label='Pseudo'
+							value={username}
+							placeholder='SachaLeDresseur'
+							onChange={(e) => setUsername(e.target.value)}
+							required
+							fullWidth
+							variant='outlined'
+						/>
+					</div>
+					<div className='inscription-form-field'>
+						<div className='inscription-input-icon'>
+							<EmailIcon />
+						</div>
+						<TextField
+							className='inscription-input-field'
+							id='email'
+							type='email'
+							name='email'
+							label='Adresse Email'
+							value={email}
+							placeholder='Pikachu@gmail.com'
+							onChange={(e) => setEmail(e.target.value)}
+							required
+							fullWidth
+							variant='outlined'
+						/>
+					</div>
+					<div className='inscription-form-field'>
+						<div className='inscription-input-icon'>
+							<LockIcon />
+						</div>
+						<TextField
+							className='inscription-input-field'
+							id='password'
+							type='password'
+							name='password'
+							label='Mot de passe'
+							value={password}
+							aria-describedby='password-text'
+							placeholder='*********'
+							onChange={(e) => setPassword(e.target.value)}
+							required
+							fullWidth
+							variant='outlined'
+						/>
+					</div>
+					<Button id='inscription-submit' type='submit' startIcon={<PersonAddIcon />} fullWidth>
+						S'inscrire
 					</Button>
 				</form>
-			</Box>
+			</div>
 		</div>
 	);
 }

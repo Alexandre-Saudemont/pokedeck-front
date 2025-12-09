@@ -27,12 +27,17 @@
 	cursor: pointer;
 	margin: 0;
 	padding-bottom: 0.5rem;
-	width: 100%;
+	width: auto;
+	display: inline-block;
 }
 
 .pokemon-title {
 	display: flex;
-	padding-top: 1rem;
+	padding-top: 0.5rem;
+	align-items: center;
+	gap: 0.5rem;
+	justify-content: center;
+	flex-wrap: wrap;
 }
 
 .pokemon-button {
@@ -42,6 +47,8 @@
 	margin: 0;
 	cursor: pointer;
 	outline: none;
+	display: flex;
+	align-items: center;
 }
 
 .pokemon-icon {
@@ -50,7 +57,9 @@
 	padding: 0;
 	border: white;
 	background-color: transparent;
-	margin-top: 0.9rem;
+	display: flex;
+	align-items: center;
+	margin-top: 0.3rem;
 }
 .MuiSvgIcon-root {
 	background-color: none;

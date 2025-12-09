@@ -1,38 +1,116 @@
 .connexion-container {
-	background: url('/public/img/login calque.webp') no-repeat center;
-	background-size: 100%;
 	flex-grow: 1;
 	display: flex;
 	justify-content: center;
-	color: white !important;
 	align-items: center;
+	padding: 2rem;
+	min-height: calc(100vh - 140px);
 }
 
 .connexion-title {
 	font-size: 2rem;
-	padding: 1rem 0 1rem 0;
+	padding: 1rem 0;
 	align-items: center;
 	justify-content: center;
 	display: flex;
+	font-weight: 600;
+	color: var(--text-primary);
+	font-family: 'Inter', sans-serif;
 }
 
 .connexion-subcontainer {
-	height: 25rem;
-	width: 25rem;
+	min-height: 25rem;
+	width: 100%;
+	max-width: 32rem;
 	display: flex;
-	justify-content: center;
+	flex-direction: column;
+	font-weight: 500;
+	background: var(--background-white);
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-lg);
+	padding: 0;
+	border: 1px solid var(--border-color);
+	overflow: hidden;
+}
+
+.connexion-header {
+	display: flex;
 	flex-direction: column;
 	align-items: center;
-	font-weight: 700;
-	background: rgba(0, 0, 0, 0.7);
-	border-radius: 5%;
-}
-.connexion-input-label {
-	margin-top: 2rem;
-	text-align: center;
-	color: white !important;
 	justify-content: center;
-	font-weight: 600 !important;
+	padding: 2.5rem 2.5rem 2rem 2.5rem;
+	border-bottom: 1px solid var(--border-color);
+	background: linear-gradient(135deg, rgba(74, 144, 226, 0.05) 0%, rgba(53, 122, 189, 0.05) 100%);
+}
+
+.connexion-header-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 64px;
+	height: 64px;
+	border-radius: var(--border-radius-sm);
+	background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+	color: white;
+	margin-bottom: 1rem;
+}
+
+.connexion-header-icon svg {
+	font-size: 2rem;
+}
+
+.connexion-subtitle {
+	color: var(--text-secondary);
+	font-family: 'Inter', sans-serif;
+	margin-top: 0.5rem;
+	text-align: center;
+}
+
+.connexion-form {
+	padding: 2rem 2.5rem 2.5rem 2.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.connexion-form-field {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	position: relative;
+}
+
+.connexion-input-icon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--border-radius-sm);
+	background: var(--background-light);
+	color: var(--primary-color);
+	flex-shrink: 0;
+}
+
+.connexion-input-icon svg {
+	font-size: 1.25rem;
+}
+
+.connexion-input-field {
+	flex: 1;
+}
+
+.connexion-input-field .MuiOutlinedInput-root {
+	border-radius: var(--border-radius-sm);
+	font-family: 'Inter', sans-serif;
+}
+
+.connexion-input-field .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+	border-color: var(--primary-color);
+}
+
+.connexion-input-field .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+	border-color: var(--primary-color);
 }
 
 .css-17ajtcg {
@@ -40,100 +118,109 @@
 }
 
 .connexion-button-container {
-	padding-top: 2rem;
 	display: flex;
-	justify-content: center;
-	align-items: center;
+	flex-direction: column;
+	gap: 1rem;
+	margin-top: 0.5rem;
 }
 
 #connexion-submit {
-	color: #3383d2;
+	color: white !important;
 	font-weight: 600 !important;
-	background-color: white !important;
-	margin: 2rem;
+	background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+	padding: 0.875rem 1.5rem;
+	border-radius: var(--border-radius-sm);
+	text-transform: none;
+	font-family: 'Inter', sans-serif;
+	transition: var(--transition);
+	box-shadow: var(--shadow-sm);
 }
+
 #connexion-submit:hover {
-	background-color: yellow !important;
+	background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 100%) !important;
+	transform: translateY(-2px);
+	box-shadow: var(--shadow-md);
+}
+
+#connexion-submit-inscription {
+	color: var(--text-primary) !important;
+	font-weight: 600 !important;
+	background: var(--background-light) !important;
+	padding: 0.875rem 1.5rem;
+	border-radius: var(--border-radius-sm);
+	text-transform: none;
+	font-family: 'Inter', sans-serif;
+	transition: var(--transition);
+	border: 1px solid var(--border-color);
+}
+
+#connexion-submit-inscription:hover {
+	background: var(--border-color) !important;
+	transform: translateY(-2px);
+	border-color: var(--primary-color);
 }
 
 .connexion-input {
-	color: white !important;
+	color: var(--text-primary) !important;
 }
 
 @media screen and (max-width: 500px) {
 	.connexion-container {
-		background: url('/public/img/login calque.webp') no-repeat center;
-		background-size: cover;
-
-		justify-content: center;
-		color: white;
-		height: 20rem;
-	}
-	.connexion-subcontainer {
-		font-size: 1.5rem !important;
-		background: rgba(0, 0, 0, 0.7);
-		margin: 7rem 0rem 2rem 0rem;
-		height: 20rem;
-		width: 20rem;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		border-radius: 5%;
 		padding: 1rem;
-	}
-	.connexion-title {
-		font-size: 2rem;
-		padding: 1rem 0 1rem 0;
-	}
-	.connexion-input-label {
-		margin-top: 1.5rem;
-		text-align: center;
-		color: white !important;
+		min-height: calc(100vh - 140px);
 	}
 
-	.connexion-button-container {
-		padding-top: 2rem;
-		display: flex !important;
-		justify-content: center;
-		align-items: center;
+	.connexion-subcontainer {
+		max-width: 100%;
+	}
+
+	.connexion-header {
+		padding: 2rem 1.5rem 1.5rem 1.5rem;
+	}
+
+	.connexion-header-icon {
+		width: 56px;
+		height: 56px;
+	}
+
+	.connexion-header-icon svg {
+		font-size: 1.75rem;
+	}
+
+	.connexion-title {
+		font-size: 1.75rem !important;
+	}
+
+	.connexion-form {
+		padding: 1.5rem;
+		gap: 1.25rem;
+	}
+
+	.connexion-form-field {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0.75rem;
+	}
+
+	.connexion-input-icon {
+		align-self: flex-start;
 	}
 }
 
 @media screen and (min-width: 501px) and (max-width: 1024px) {
 	.connexion-container {
-		background: url('/public/img/login calque.webp') no-repeat center;
-		background-size: cover;
-
-		justify-content: center;
-		color: white;
-		height: 20rem;
+		padding: 2rem;
 	}
+
 	.connexion-subcontainer {
-		font-size: 1.5rem !important;
-		background: rgba(0, 0, 0, 0.7); /* Couleur de fond avec transparence */
-		margin: 7rem 0rem 2rem 0rem;
-		height: 25rem;
-		width: 25rem;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		border-radius: 10%;
-	}
-	.connexion-title {
-		font-size: 3rem;
-		padding: 1rem 0 1rem 0;
-	}
-	.connexion-input-label {
-		margin-top: 1.5rem;
-		text-align: center;
-		color: white !important;
-		font-size: 1.5rem !important;
+		max-width: 30rem;
 	}
 
-	.connexion-button-container {
-		padding-top: 2rem;
-		display: flex !important;
-		justify-content: center;
-		align-items: center;
+	.connexion-header {
+		padding: 2rem 2rem 1.5rem 2rem;
+	}
+
+	.connexion-form {
+		padding: 2rem;
 	}
 }

@@ -73,12 +73,12 @@ function Navbar({isLogged, setIsLogged, setPokedex, setSuccess, isActive}) {
 	}
 	const theme = createTheme({
 		typography: {
-			fontFamily: `"Alumni Sans Collegiate One", sans-serif`,
+			fontFamily: `"Inter", "Alumni Sans Collegiate One", sans-serif`,
 		},
 	});
 	return (
 		<nav id='navbar'>
-			<AppBar sx={{bgcolor: 'lightcoral'}}>
+			<AppBar sx={{bgcolor: 'transparent', boxShadow: 'none', width: '100vw', marginLeft: 'calc(50% - 50vw)'}}>
 				<Toolbar id='navbar-toolbar'>
 					<div id='navbar-container-menu'>
 						<NavLink to='/'>
@@ -139,7 +139,7 @@ function Navbar({isLogged, setIsLogged, setPokedex, setSuccess, isActive}) {
 									</Button>
 									<Button
 										sx={{
-											':hover': {bgcolor: 'lightblue', fontFamily: 'Segeo UI'},
+											':hover': {bgcolor: 'rgba(74, 144, 226, 0.1)', fontFamily: 'Inter, sans-serif'},
 										}}
 										className='nav-menu-disconnect-button'
 										type='button'
@@ -149,18 +149,18 @@ function Navbar({isLogged, setIsLogged, setPokedex, setSuccess, isActive}) {
 								</>
 							) : (
 								<div className='navbar-containter-notLogged'>
-									<Button sx={{':hover': {bgcolor: 'lightblue'}}} onClick={handleBurger}>
+									<Button sx={{':hover': {bgcolor: 'rgba(74, 144, 226, 0.1)'}}} onClick={handleBurger}>
 										<NavLink className='nav-menu ' to='/'>
 											Accueil
 										</NavLink>
 									</Button>
-									<Button onClick={handleBurger}>
+									<Button onClick={handleBurger} sx={{':hover': {bgcolor: 'rgba(74, 144, 226, 0.1)'}}}>
 										<NavLink className='nav-menu' to='/types'>
 											Types{' '}
 										</NavLink>
 									</Button>
 
-									<Button sx={{':hover': {bgcolor: 'lightblue'}}} onClick={handleBurger}>
+									<Button sx={{':hover': {bgcolor: 'rgba(74, 144, 226, 0.1)'}}} onClick={handleBurger}>
 										<NavLink className='nav-menu ' to='/Connexion'>
 											Connexion
 										</NavLink>

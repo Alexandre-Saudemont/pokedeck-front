@@ -1,7 +1,11 @@
 import {useState, useEffect} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {LoginRequest, DeckRequest, saveAuthorization} from '../../requests';
-import {Input, InputLabel, Button} from '@mui/material';
+import {TextField, Button, Typography} from '@mui/material';
+import LoginIcon from '@mui/icons-material/Login';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
+import EmailIcon from '@mui/icons-material/Email';
+import LockIcon from '@mui/icons-material/Lock';
 import Swal from 'sweetalert2';
 import './Connexion.css';
 
@@ -57,37 +61,58 @@ function Connexion({setIsLogged, setIsActive, setDeck}) {
 
 	return (
 		<div className='connexion-container'>
-			{/* <Box sx={styleBox}> */}
 			<div className='connexion-subcontainer'>
-				<h2 className='connexion-title'>Se connecter</h2>
-				<form action='submit' onSubmit={handleSubmit}>
-					<InputLabel htmlFor='email' className='connexion-input-label'>
-						Adresse Email
-					</InputLabel>
-					<Input
-						className='connexion-input'
-						type='email'
-						name='email'
-						value={email}
-						placeholder='Sacha@gmail.com'
-						onChange={(e) => setEmail(e.target.value)}
-					/>
-					<InputLabel htmlFor='password' className='connexion-input-label'>
-						Mot de passe
-					</InputLabel>
-					<Input
-						className='connexion-input'
-						type='password'
-						name='password'
-						value={password}
-						placeholder='********'
-						onChange={(e) => setPassword(e.target.value)}
-					/>
+				<div className='connexion-header'>
+					<div className='connexion-header-icon'>
+						<LoginIcon />
+					</div>
+					<Typography variant='h4' className='connexion-title'>
+						Se connecter
+					</Typography>
+					<Typography variant='body2' className='connexion-subtitle'>
+						Accédez à votre compte Pokedeck
+					</Typography>
+				</div>
+				<form className='connexion-form' action='submit' onSubmit={handleSubmit}>
+					<div className='connexion-form-field'>
+						<div className='connexion-input-icon'>
+							<EmailIcon />
+						</div>
+						<TextField
+							className='connexion-input-field'
+							type='email'
+							name='email'
+							label='Adresse Email'
+							value={email}
+							placeholder='Sacha@gmail.com'
+							onChange={(e) => setEmail(e.target.value)}
+							required
+							fullWidth
+							variant='outlined'
+						/>
+					</div>
+					<div className='connexion-form-field'>
+						<div className='connexion-input-icon'>
+							<LockIcon />
+						</div>
+						<TextField
+							className='connexion-input-field'
+							type='password'
+							name='password'
+							label='Mot de passe'
+							value={password}
+							placeholder='********'
+							onChange={(e) => setPassword(e.target.value)}
+							required
+							fullWidth
+							variant='outlined'
+						/>
+					</div>
 					<div className='connexion-button-container'>
-						<Button id='connexion-submit' type='submit'>
-							Envoyer
+						<Button id='connexion-submit' type='submit' startIcon={<LoginIcon />} fullWidth>
+							Se connecter
 						</Button>
-						<Button href='/Inscription' id='connexion-submit'>
+						<Button href='/Inscription' id='connexion-submit-inscription' startIcon={<PersonAddIcon />} fullWidth>
 							S'inscrire
 						</Button>
 					</div>

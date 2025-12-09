@@ -21,6 +21,8 @@
 	text-align: center;
 	font-size: 2rem;
 	padding-top: 5%;
+	color: var(--text-primary);
+	font-family: 'Inter', sans-serif;
 }
 
 .deck-button {
@@ -41,13 +43,20 @@
 	text-align: center;
 	width: fit-content;
 	height: fit-content;
-	border: black 1px solid;
-	border-radius: 1rem;
-	margin: 1em 3em 1em 3em;
-
-	padding: 1rem;
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius);
+	margin: 1rem;
+	padding: 1.5rem;
 	image-rendering: auto;
-	transition: transform 0.5s ease-in;
+	transition: var(--transition);
+	background: var(--background-white);
+	box-shadow: var(--shadow-sm);
+}
+
+.deck-pokemon:hover {
+	box-shadow: var(--shadow-md);
+	transform: translateY(-4px);
+	border-color: var(--primary-color);
 }
 
 .deck-pokemon-img {
@@ -60,12 +69,13 @@
 
 .deck-pokemon-nom {
 	padding-top: 0.5rem;
-	font-weight: bold;
+	font-weight: 600;
 	font-size: 2rem;
 	margin: 0;
 	padding-bottom: 1rem;
 	width: 100%;
-	color: white;
+	color: var(--text-primary);
+	font-family: 'Inter', sans-serif;
 }
 
 .deck-type-comp-container {
@@ -74,7 +84,8 @@
 .deck-type-comp {
 	padding-top: 0.4em;
 	font-size: 1.5rem;
-	color: white;
+	color: var(--text-secondary);
+	font-family: 'Inter', sans-serif;
 }
 
 @media screen and (max-width: 500px) {
