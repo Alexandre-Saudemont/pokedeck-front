@@ -19,12 +19,12 @@ function DetailsPokemon({setIsActive}) {
 	// Couleurs fixes pour chaque type de stat
 	const getStatColor = (label) => {
 		const statColors = {
-			'PV': '#F44336', // Rouge
-			'Attaque': '#4CAF50', // Vert
+			PV: '#F44336', // Rouge
+			Attaque: '#4CAF50', // Vert
 			'Attaque Spé': '#2196F3', // Bleu
-			'Défense': '#FF9800', // Orange
+			Défense: '#FF9800', // Orange
 			'Défense Spé': '#9C27B0', // Violet
-			'Vitesse': '#FFEB3B', // Jaune vif
+			Vitesse: '#FFEB3B', // Jaune vif
 		};
 		return statColors[label] || '#757575'; // Gris par défaut
 	};
