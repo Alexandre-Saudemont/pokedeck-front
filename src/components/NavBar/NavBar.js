@@ -22,7 +22,7 @@ function Navbar({isLogged, setIsLogged, setPokedex, setSuccess, isActive}) {
 
 	async function handleLogout() {
 		const userId = localStorage.getItem('id');
-		console.log('User ID:', userId);
+
 		if (!userId) {
 			console.error('UserId manquant');
 			return;

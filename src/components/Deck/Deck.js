@@ -5,12 +5,14 @@ import './Deck.css';
 import Button from '@mui/material/Button';
 import {Box} from '@mui/material';
 import Swal from 'sweetalert2';
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 import pokemonTypeColors from '../../constants/PokemonTypeColors.js';
 
 function Deck({setIsActive, setDeck, deck, id}) {
 	const token = sessionStorage.getItem('token');
 	const userId = localStorage.getItem('id');
 	const [pokemonData, setPokemonData] = useState([]);
+	const [backgroundStyles, setBackgroundStyles] = useState({});
 	const styledelete = {
 		fontWeight: '700',
 		marginTop: '1rem',
@@ -19,6 +21,55 @@ function Deck({setIsActive, setDeck, deck, id}) {
 		'&:hover': {
 			backgroundColor: 'yellow',
 		},
+	};
+
+	// Fonction pour calculer le pourcentage (max 255 pour les stats Pokémon)
+	const getStatPercentage = (value) => {
+		return Math.min((value / 255) * 100, 100);
+	};
+
+	// Couleurs fixes pour chaque type de stat
+	const getStatColor = (label) => {
+		const statColors = {
+			PV: '#F44336', // Rouge
+			Attaque: '#4CAF50', // Vert
+			'Attaque Spé': '#2196F3', // Bleu
+			Défense: '#FF9800', // Orange
+			'Défense Spé': '#9C27B0', // Violet
+			Vitesse: '#FFEB3B', // Jaune vif
+		};
+		return statColors[label] || '#757575'; // Gris par défaut
+	};
+
+	// Composant de barre de stat
+	const StatBar = ({label, value}) => {
+		const percentage = getStatPercentage(value);
+		const color = getStatColor(label);
+
+		return (
+			<div className='stat-bar-container'>
+				<div className='stat-bar-label'>
+					<span className='stat-label-text'>{label}</span>
+					<span className='stat-value-text'>{value}</span>
+				</div>
+				<div className='stat-bar-wrapper'>
+					<div
+						className='stat-bar-fill'
+						style={{
+							width: `${percentage}%`,
+							backgroundColor: color,
+						}}></div>
+				</div>
+			</div>
+		);
+	};
+
+	const getTypeGradientStyle = (types) => {
+		const typesColors = types.map((type) => pokemonTypeColors[type]);
+		const gradientColors = typesColors.length > 1 ? typesColors : [typesColors[0], `${typesColors[0]}88`];
+		return {
+			background: `linear-gradient(135deg, ${gradientColors.join(', ')})`,
+		};
 	};
 
 	async function RequestForDeck() {
@@ -114,8 +165,12 @@ function Deck({setIsActive, setDeck, deck, id}) {
 
 	useEffect(() => {
 		async function fetchPokemonData() {
-			const typesData = await PokedexRequest();
-			setPokemonData(typesData);
+			try {
+				const typesData = await PokedexRequest();
+				setPokemonData(typesData);
+			} catch (error) {
+				console.error('Failed to fetch pokemon types:', error);
+			}
 		}
 
 		const userId = localStorage.getItem('id');
@@ -130,6 +185,26 @@ function Deck({setIsActive, setDeck, deck, id}) {
 
 		setIsActive(false);
 	}, [deck.length, userId, token]); // Déclenchez l'effet lorsque l'ID utilisateur, le token ou la longueur du deck change
+
+	useEffect(() => {
+		async function updateBackgroundStyles() {
+			if (deck.length === 0 || pokemonData.length === 0) {
+				return;
+			}
+
+			const updatedBackgroundStyles = {};
+			deck.forEach((pokemon) => {
+				const matchedPokemon = pokemonData.find((p) => p.id === pokemon.id);
+				if (matchedPokemon) {
+					const gradientStyle = getTypeGradientStyle(matchedPokemon.types);
+					updatedBackgroundStyles[pokemon.id] = gradientStyle;
+				}
+			});
+			setBackgroundStyles(updatedBackgroundStyles);
+		}
+
+		updateBackgroundStyles();
+	}, [deck, pokemonData]);
 
 	return (
 		<div id='deck'>
@@ -152,35 +227,31 @@ function Deck({setIsActive, setDeck, deck, id}) {
 			<div className='deck-container'>
 				{deck &&
 					deck.map((pokemon) => {
-						const pokemonInfo = pokemonData.find((p) => p.id === pokemon.id);
-						const typesColors = pokemonInfo && pokemonInfo.types ? pokemonInfo.types.map((type) => pokemonTypeColors[type]) : ['#FFFFFF'];
-						const gradientColors = typesColors.length > 1 ? typesColors : [typesColors[0], `${typesColors[0]}88`];
-						const background = `linear-gradient(to left top, ${gradientColors.join(', ')})`;
-
 						return (
-							<div key={pokemon.id} className='deck-pokemon' style={{backgroundImage: background}}>
-								<p className='deck-pokemon-nom'>{pokemon.nom}</p>
-								<div>
-									<img className='deck-pokemon-img' src={pokemon.url} alt={pokemon.nom}></img>
-									<Box className='deck-type-comp-container'>
-										<h3 className='deck-type-comp'>Pv : {pokemon.pv}</h3>
-										<h3 className='deck-type-comp'>Attaque : {pokemon.attaque}</h3>
-										<h3 className='deck-type-comp'>Attaque spéciale : {pokemon.attaque_spe}</h3>
-										<h3 className='deck-type-comp'>Défense : {pokemon.defense}</h3>
-										<h3 className='deck-type-comp'>Défense spéciale : {pokemon.defense_spe}</h3>
-										<h3 className='deck-type-comp'>Vitesse : {pokemon.vitesse}</h3>
-									</Box>
+							<div key={pokemon.id} className='deck-pokemon'>
+								<h2 className='deck-pokemon-nom'>{pokemon.nom}</h2>
+								<div className='deck-image-container' style={backgroundStyles[pokemon.id]}>
+									<img className='deck-pokemon-img' src={pokemon.url} alt={pokemon.nom} />
 								</div>
-								<Button
-									className='deck-reset-button'
-									sx={styledelete}
-									onClick={(e) => {
-										e.target.name = pokemon.nom;
-										handleDeletePokemon(e);
-									}}
-									value={pokemon.id}>
-									Supprimer {pokemon.nom} de votre Deck
-								</Button>
+								<div className='deck-stats-container'>
+									<StatBar label='PV' value={pokemon.pv} />
+									<StatBar label='Attaque' value={pokemon.attaque} />
+									<StatBar label='Attaque Spé' value={pokemon.attaque_spe} />
+									<StatBar label='Défense' value={pokemon.defense} />
+									<StatBar label='Défense Spé' value={pokemon.defense_spe} />
+									<StatBar label='Vitesse' value={pokemon.vitesse} />
+								</div>
+								<Box sx={{pt: '0.1em', display: 'flex', justifyContent: 'center'}}>
+									<Button
+										className='deck-pokemon-icon'
+										onClick={(e) => {
+											e.target.name = pokemon.nom;
+											e.target.value = pokemon.id;
+											handleDeletePokemon(e);
+										}}>
+										<RemoveCircleOutlineIcon />
+									</Button>
+								</Box>
 							</div>
 						);
 					})}

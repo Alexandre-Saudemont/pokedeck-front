@@ -77,7 +77,6 @@ function Profil({setIsLogged, setIsActive}) {
 			saveAuthorization(token);
 			const response = await UpdateUserRequest(id, data);
 			if (response.status === 200 && response.data.success) {
-				console.log('rep', response);
 				setInfosUser((prevState) => ({
 					...prevState,
 					email: data.email,
